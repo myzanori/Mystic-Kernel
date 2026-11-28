@@ -4,7 +4,7 @@
 ### AnyKernel setup
 # global properties
 properties() { '
-kernel.string=Mystic Kernel v1.0.67.1 for OnePlus 9R / 8T (SM8250) by myzanori
+kernel.string=Mystic Kernel v1.0.68 for OnePlus 9R / 8T / 8 / 8 Pro (SM8250) by myzanori
 do.devicecheck=0
 do.modules=0
 do.systemless=1
@@ -21,31 +21,56 @@ device.name8=OnePlus8T
 device.name9=OnePlus8
 device.name10=OnePlus8Pro
 device.name11=LE2101
-device.name12=KB2001
-device.name13=KB2000
-device.name14=KB2003
-device.name15=KB2005
-device.name16=KB2007
-device.name17=IN2011
-device.name18=IN2021
-device.name19=20809
-device.name20=20828
-device.name21=20838
-device.name22=opkona
-device.name23=ossi
-device.name24=kona
-device.name25=19821
-device.name26=19811
-device.name27=19855
-device.name28=19867
-device.name29=19805
-device.name30=OnePlus8T_CH
-device.name31=OnePlus8_CH
-device.name32=OnePlus8Pro_CH
-device.name33=OP515BL1
-device.name34=OP5154L1
-device.name35=OP4E75L1
-device.name36=kebab_ch
+device.name12=LE2100
+device.name13=KB2001
+device.name14=KB2000
+device.name15=KB2003
+device.name16=KB2005
+device.name17=KB2007
+device.name18=IN2010
+device.name19=IN2011
+device.name20=IN2013
+device.name21=IN2015
+device.name22=IN2017
+device.name23=IN2019
+device.name24=IN2020
+device.name25=IN2021
+device.name26=IN2023
+device.name27=IN2025
+device.name28=20809
+device.name29=20828
+device.name30=20838
+device.name31=opkona
+device.name32=ossi
+device.name33=kona
+device.name34=qssi
+device.name35=19821
+device.name36=19811
+device.name37=19855
+device.name38=19867
+device.name39=19805
+device.name40=OnePlus8T_CH
+device.name41=OnePlus8T_TMO
+device.name42=OnePlus8T_EEA
+device.name43=OnePlus8_CH
+device.name44=OnePlus8_TMO
+device.name45=OnePlus8_VZW
+device.name46=OnePlus8_EEA
+device.name47=OnePlus8Pro_CH
+device.name48=OnePlus8Pro_EEA
+device.name49=OnePlus9R_CH
+device.name50=OP515BL1
+device.name51=OP5154L1
+device.name52=OP4E75L1
+device.name53=OP4A79L1
+device.name54=OP4A89L1
+device.name55=OP515B
+device.name56=OP5154
+device.name57=OP4E75
+device.name58=kebab_ch
+device.name59=instantnoodle_ch
+device.name60=instantnoodlep_ch
+device.name61=lemonades_ch
 supported.versions=
 supported.patchlevels=
 supported.vendorpatchlevels=
@@ -91,10 +116,10 @@ if [ -f "$home/Image" ]; then
 fi;
 
 # Final fallback defaults if neither template substitution nor UTS string matched
-[ "$TARGET_VERSION" = "__MYSTIC_VERSION__" ] && TARGET_VERSION="v1.0.67.1";
+[ "$TARGET_VERSION" = "__MYSTIC_VERSION__" ] && TARGET_VERSION="v1.0.68";
 if [ "$TARGET_BUILD" = "__MYSTIC_BUILD__" ]; then
     TARGET_BUILD=$(echo "$TARGET_VERSION" | sed -E 's/.*\.//' 2>/dev/null);
-    [ -z "$TARGET_BUILD" ] && TARGET_BUILD="67.1";
+    [ -z "$TARGET_BUILD" ] && TARGET_BUILD="68";
 fi;
 [ "$TARGET_VARIANT" = "__TARGET_VARIANT__" ] && TARGET_VARIANT="SM8250 Unified (COS 15 / OOS 11-14)";
 [ "$TARGET_ROM" = "__TARGET_ROM__" ] && TARGET_ROM="Unified";
@@ -223,7 +248,7 @@ ui_print "  Target    : $TARGET_VARIANT";
 ui_print " ";
 ui_print "  Active Features:";
 ui_print "  [-] BakaSU & KernelSU Integration Ready";
-ui_print "  [-] SUSFS v2.3.0 Kernel Stealth Engine Active";
+ui_print "  [-] SUSFS v2.4.0 Kernel Stealth Engine Active";
 ui_print "  [-] Native Detector / SafetyNet Spoofing Active";
 ui_print "  [-] Dynamic Thermal & Frequency Optimization";
 ui_print "--------------------------------------------------";
