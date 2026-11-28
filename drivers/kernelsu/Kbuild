@@ -80,8 +80,8 @@ KSU_COMMIT_SHA  := $(KSU_COMMIT_SHA)-dirty
 endif
 KSU_BRANCH_NAME := $(shell cd $(KSU_SRC); $(GIT_BIN) branch --show-current 2>/dev/null || echo "main")
 else
-KSU_LOCAL_VERSION := 4600
-KSU_VERSION := 35300
+KSU_LOCAL_VERSION := 5067
+KSU_VERSION := 35767
 KSU_TAG_NAME := v4.2.0-rc3
 KSU_COMMIT_SHA := 99ff0a27
 KSU_BRANCH_NAME := main
