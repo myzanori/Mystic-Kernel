@@ -174,6 +174,14 @@ apply_mystic_configs() {
     ./scripts/config --file "$CFG" --enable NET_SCH_FQ
     ./scripts/config --file "$CFG" --enable NET_SCH_FQ_CODEL
     ./scripts/config --file "$CFG" --enable WIREGUARD
+    ./scripts/config --file "$CFG" --enable CRYPTO_CHACHA20_NEON
+    ./scripts/config --file "$CFG" --enable CRYPTO_POLY1305_NEON
+    ./scripts/config --file "$CFG" --enable CRYPTO_LIB_CHACHA
+    ./scripts/config --file "$CFG" --enable CRYPTO_LIB_POLY1305
+    ./scripts/config --file "$CFG" --enable CRYPTO_LIB_CHACHA20POLY1305
+    ./scripts/config --file "$CFG" --enable CRYPTO_LIB_CURVE25519
+    ./scripts/config --file "$CFG" --enable USER_NS
+    ./scripts/config --file "$CFG" --enable PID_NS
     ./scripts/config --file "$CFG" --enable SLAB_FREELIST_HARDENED
     ./scripts/config --file "$CFG" --enable SCHEDSTATS
     ./scripts/config --file "$CFG" --enable NET_ACT_POLICE
@@ -223,9 +231,9 @@ apply_mystic_configs() {
         ./scripts/config --file "$CFG" --disable DAMON_PADDR
         ./scripts/config --file "$CFG" --disable DAMON_RECLAIM
 
-        # Multi-Gen LRU (MGLRU) for smooth page reclamation and reduced CPU churn
+        # Multi-Gen LRU (MGLRU) compiled in but disabled at boot to prevent mm_state.wait lockups
         ./scripts/config --file "$CFG" --enable LRU_GEN
-        ./scripts/config --file "$CFG" --enable LRU_GEN_ENABLED
+        ./scripts/config --file "$CFG" --disable LRU_GEN_ENABLED
     else
         ./scripts/config --file "$CFG" --disable LRU_GEN
         ./scripts/config --file "$CFG" --disable LRU_GEN_ENABLED

@@ -125,20 +125,21 @@ apply_tuning() {
         echo 0        > "$b/add_random"    2>/dev/null
     done
 
-    # 5. Network Stack & High-Speed Throughput Tuning
-    # Use BBR congestion control with fallback to westwood or cubic
+    # 5. Network Stack & Cellular Handoff Stability Tuning
+    # Use BBR congestion control with fq_codel to prevent bufferbloat and cellular data stalls
     echo bbr > /proc/sys/net/ipv4/tcp_congestion_control 2>/dev/null || echo westwood > /proc/sys/net/ipv4/tcp_congestion_control 2>/dev/null || echo cubic > /proc/sys/net/ipv4/tcp_congestion_control 2>/dev/null
-    echo fq > /proc/sys/net/core/default_qdisc 2>/dev/null || echo fq_codel > /proc/sys/net/core/default_qdisc 2>/dev/null
-    echo 3        > /proc/sys/net/ipv4/tcp_fastopen           2>/dev/null
+    echo fq_codel > /proc/sys/net/core/default_qdisc 2>/dev/null || echo fq > /proc/sys/net/core/default_qdisc 2>/dev/null
+    echo 1        > /proc/sys/net/ipv4/tcp_fastopen           2>/dev/null
+    echo 1        > /proc/sys/net/ipv4/tcp_mtu_probing        2>/dev/null
     echo 1        > /proc/sys/net/ipv4/tcp_tw_reuse           2>/dev/null
-    echo 2        > /proc/sys/net/ipv4/tcp_syn_retries        2>/dev/null
-    echo 2        > /proc/sys/net/ipv4/tcp_synack_retries     2>/dev/null
-    echo 8        > /proc/sys/net/ipv4/tcp_retries2           2>/dev/null
+    echo 4        > /proc/sys/net/ipv4/tcp_syn_retries        2>/dev/null
+    echo 3        > /proc/sys/net/ipv4/tcp_synack_retries     2>/dev/null
+    echo 10       > /proc/sys/net/ipv4/tcp_retries2           2>/dev/null
     echo 1        > /proc/sys/net/ipv4/tcp_window_scaling     2>/dev/null
-    echo 16777216 > /proc/sys/net/core/rmem_max               2>/dev/null
-    echo 16777216 > /proc/sys/net/core/wmem_max               2>/dev/null
-    echo "4096 87380 16777216" > /proc/sys/net/ipv4/tcp_rmem 2>/dev/null
-    echo "4096 65536 16777216" > /proc/sys/net/ipv4/tcp_wmem 2>/dev/null
+    echo 8388608  > /proc/sys/net/core/rmem_max               2>/dev/null
+    echo 8388608  > /proc/sys/net/core/wmem_max               2>/dev/null
+    echo "4096 87380 8388608" > /proc/sys/net/ipv4/tcp_rmem 2>/dev/null
+    echo "4096 65536 8388608" > /proc/sys/net/ipv4/tcp_wmem 2>/dev/null
 
     # 6. Display Enhancement, Ambient Light Sensor & Biometric Optical FOD Compatibility
     if [ -d /sys/kernel/oplus_display ]; then
