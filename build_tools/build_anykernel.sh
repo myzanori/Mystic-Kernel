@@ -182,6 +182,9 @@ apply_mystic_configs() {
     ./scripts/config --file "$CFG" --enable CRYPTO_LIB_CURVE25519
     ./scripts/config --file "$CFG" --enable USER_NS
     ./scripts/config --file "$CFG" --enable PID_NS
+    ./scripts/config --file "$CFG" --disable LTO_NONE
+    ./scripts/config --file "$CFG" --enable LTO_CLANG
+    ./scripts/config --file "$CFG" --enable THINLTO
     ./scripts/config --file "$CFG" --enable SLAB_FREELIST_HARDENED
     ./scripts/config --file "$CFG" --enable SCHEDSTATS
     ./scripts/config --file "$CFG" --enable NET_ACT_POLICE
@@ -289,7 +292,9 @@ build_target_pkg() {
     mkdir -p "$TARGET_OUT"
 
     local TARGET_MK=(O="$TARGET_OUT" ARCH=arm64 CC="$CC_BIN" CLANG_TRIPLE=aarch64-linux-gnu- BRAND_SHOW_FLAG=oneplus
-        LD="$LD_BIN" HOSTCC="$HOSTCC_BIN" HOSTCXX="$HOSTCXX_BIN"
+        LD="$LD_BIN" AR="$CLANG_DIR/bin/llvm-ar" NM="$CLANG_DIR/bin/llvm-nm"
+        OBJCOPY="$CLANG_DIR/bin/llvm-objcopy" OBJDUMP="$CLANG_DIR/bin/llvm-objdump" STRIP="$STRIP_BIN"
+        HOSTCC="$HOSTCC_BIN" HOSTCXX="$HOSTCXX_BIN"
         CROSS_COMPILE=aarch64-linux-gnu-
         CROSS_COMPILE_ARM32=arm-linux-gnueabi-)
 

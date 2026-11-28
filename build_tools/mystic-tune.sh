@@ -140,6 +140,7 @@ apply_tuning() {
     echo 8388608  > /proc/sys/net/core/wmem_max               2>/dev/null
     echo "4096 87380 8388608" > /proc/sys/net/ipv4/tcp_rmem 2>/dev/null
     echo "4096 65536 8388608" > /proc/sys/net/ipv4/tcp_wmem 2>/dev/null
+    echo 16384    > /proc/sys/net/ipv4/tcp_notsent_lowat     2>/dev/null
 
     # 6. Display Enhancement, Ambient Light Sensor & Biometric Optical FOD Compatibility
     if [ -d /sys/kernel/oplus_display ]; then
